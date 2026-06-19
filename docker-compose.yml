@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  sbox:
+    image: slymer29/gnp-sbox:latest
+    container_name: gnp-sbox
+    restart: unless-stopped
+
+    ports:
+      - "27015:27015/udp"
+      - "27016:27016/udp"
+
+    environment:
+      GNP_TZ: "Europe/Paris"
+      GNP_PUID: "1000"
+      GNP_PGID: "1000"
+
+      GNP_STEAM_APP_ID: "1892930"
+      GNP_STEAM_USER: "anonymous"
+      GNP_STEAM_PASSWORD: ""
+      GNP_GAME_UPDATE: "true"
+      GNP_VALIDATE_FILES: "true"
+      GNP_STEAM_BETA: ""
+
+      GNP_SERVER_NAME: "Mon serveur s&box"
+      GNP_GAME_PACKAGE: "facepunch.sandbox"
+      GNP_MAP_PACKAGE: "facepunch.flatgrass"
+
+      GNP_GAME_PORT: "27015"
+      GNP_QUERY_PORT: "27016"
+      GNP_STEAM_GSLT: ""
+
+      GNP_PROJECT_PATH: ""
+      GNP_SERVER_EXE: "sbox-server.exe"
+      GNP_START_ARGS: ""
+
+    volumes:
+      - ./data/server:/opt/games/server
+      - ./data/config:/opt/games/config
+      - ./data/logs:/opt/games/logs
+      - ./data/steam:/opt/steam
